@@ -788,7 +788,7 @@ defaultproperties
 	HookshotRequiredLocs[6] = 2000305059;
 	HookshotRequiredLocs[7] = 2000305057;
 	HookshotRequiredLocs[8] = 2000305061;
-	HookshotRequiredLocs[9] = 2000304813;
+	//HookshotRequiredLocs[9] = 2000304813;
 	HookshotRequiredLocs[10] = 2000305058;
 	HookshotRequiredLocs[11] = 2000305431;
 	HookshotRequiredLocs[12] = 2000305819;
