@@ -4343,6 +4343,12 @@ function OnLoadoutChanged(PlayerController controller, Object loadout, Object ba
 	if (item == None || class<Archipelago_Weapon_Umbrella>(item.BackpackClass) != None)
 		return;
 	
+	if (item.BackpackClass == class'Hat_Weapon_Umbrella' && `GameManager.GetCurrentMapFilename() ~= "mafia_town" && `GameManager.IsCurrentAct(1))
+	{
+		SendLocationCheck(UmbrellaCheck);
+		SetAPBits("UmbrellaCheck", 1);
+	}
+	
 	// remove base game umbrella in favor of our own. This is the umbrella check in Mafia Town.
 	// Also remove weapons from mods if we have no Umbrella item.
 	if (class<Hat_Weapon>(item.BackpackClass) != None && class<Hat_Weapon_Unarmed>(item.BackpackClass) == None
@@ -4358,12 +4364,6 @@ function OnLoadoutChanged(PlayerController controller, Object loadout, Object ba
 				item.BackpackClass = class'Hat_Weapon_Unarmed';
 				Hat_PlayerController(controller).MyLoadout.AddBackpack(item, true, true, Hat_Player(controller.Pawn));
 			}
-		}
-
-		if (item.BackpackClass == class'Hat_Weapon_Umbrella' && `GameManager.GetCurrentMapFilename() ~= "mafia_town" && `GameManager.IsCurrentAct(1))
-		{
-			SendLocationCheck(UmbrellaCheck);
-			SetAPBits("UmbrellaCheck", 1);
 		}
 	}
 }
