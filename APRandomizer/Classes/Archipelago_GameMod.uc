@@ -4354,15 +4354,14 @@ function OnLoadoutChanged(PlayerController controller, Object loadout, Object ba
 	if (class<Hat_Weapon>(item.BackpackClass) != None && class<Hat_Weapon_Unarmed>(item.BackpackClass) == None
 		|| class<Hat_Weapon_Unarmed>(item.BackpackClass) != None && item.BackpackClass != class'Hat_Weapon_Unarmed' && item.BackpackClass != class'Archipelago_Weapon_Unarmed')
 	{
-		if (!Hat_Loadout(loadout).BackpackHasInventory(class'Archipelago_Weapon_Umbrella', true))
+		if (!Hat_Loadout(loadout).BackpackHasInventory(class'Archipelago_Weapon_Umbrella') && !Hat_Loadout(loadout).BackpackHasInventory(class'Archipelago_Weapon_BaseballBat'))
 		{
 			Hat_Loadout(loadout).RemoveBackpack(item);
 			Hat_Loadout(loadout).RemoveLoadout(item.BackpackClass, true); // To get rid of those pesky Steam weapon skins
 			ReplaceUnarmedWeapon();
 			if (Hat_Loadout(loadout).MyLoadout.Weapon == None) // This probably means UmbrellaLogic is off, so equip default fists
 			{
-				item.BackpackClass = class'Hat_Weapon_Unarmed';
-				Hat_PlayerController(controller).MyLoadout.AddBackpack(item, true, true, Hat_Player(controller.Pawn));
+				Hat_PlayerController(controller).MyLoadout.AddBackpack(Hat_Loadout(loadout).MakeLoadoutItem(class'Hat_Weapon_Unarmed'), true, true, Hat_Player(controller.Pawn));
 			}
 		}
 	}
