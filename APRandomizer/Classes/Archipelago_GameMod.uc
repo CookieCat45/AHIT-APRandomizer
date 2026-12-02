@@ -890,8 +890,7 @@ function OnPostInitGame()
 		item = save.MyBackpack2017.Weapons[i];
 		if (item != None)
 		{
-			if (class<Hat_Weapon_Umbrella>(item.BackpackClass) != None 
-			&& class<Archipelago_Weapon_Umbrella>(item.BackpackClass) == None)
+			if (item.BackpackClass == class'Hat_Weapon_Umbrella')
 			{
 				ctr.MyLoadout.RemoveBackpack(item);
 			}
@@ -3985,6 +3984,7 @@ function OnLoadoutChanged(PlayerController controller, Object loadout, Object ba
 	{
 		SendLocationCheck(UmbrellaCheck);
 		SetAPBits("UmbrellaCheck", 1);
+		Hat_Loadout(loadout).RemoveBackpack(item);
 	}
 	
 	// remove base game umbrella in favor of our own. This is the umbrella check in Mafia Town.
@@ -3994,7 +3994,6 @@ function OnLoadoutChanged(PlayerController controller, Object loadout, Object ba
 	{
 		if (!Hat_Loadout(loadout).BackpackHasInventory(class'Archipelago_Weapon_Umbrella') && !Hat_Loadout(loadout).BackpackHasInventory(class'Archipelago_Weapon_BaseballBat'))
 		{
-			Hat_Loadout(loadout).RemoveBackpack(item);
 			Hat_Loadout(loadout).RemoveLoadout(item.BackpackClass, true); // To get rid of those pesky Steam weapon skins
 			ReplaceUnarmedWeapon();
 			if (Hat_Loadout(loadout).MyLoadout.Weapon == None) // This probably means UmbrellaLogic is off, so equip default fists
@@ -4732,13 +4731,12 @@ function ReplaceUnarmedWeapon()
 		item = save.MyBackpack2017.Weapons[i];
 		if (item != None)
 		{
-			if (class<Hat_Weapon_Umbrella>(item.BackpackClass) != None 
-			&& class<Archipelago_Weapon_Umbrella>(item.BackpackClass) == None)
+			if (item.BackpackClass == class'Hat_Weapon_Umbrella')
 			{
 				ctr.MyLoadout.RemoveBackpack(item);
 			}
 			
-			if (SlotData.UmbrellaLogic && class<Hat_Weapon_Unarmed>(item.BackpackClass) != None)
+			if (SlotData.UmbrellaLogic && item.BackpackClass == class'Hat_Weapon_Unarmed')
 			{
 				ctr.MyLoadout.RemoveBackpack(item);
 				item.BackpackClass = class'Archipelago_Weapon_Unarmed';
