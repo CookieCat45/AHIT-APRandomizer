@@ -5170,7 +5170,7 @@ function ReplaceUnarmedWeapon()
 		}
 	}
 	
-	if (SlotData.UmbrellaLogic && ctr.MyLoadout.Weapon == None)
+	if (SlotData.UmbrellaLogic && ctr.MyLoadout.MyLoadout.Weapon == None)
 	{
 		ctr.MyLoadout.AddBackpack(ctr.MyLoadout.MakeBackpackItem(class'Archipelago_Weapon_Unarmed'), true, true, Hat_Player(ctr.Pawn));
 	}
