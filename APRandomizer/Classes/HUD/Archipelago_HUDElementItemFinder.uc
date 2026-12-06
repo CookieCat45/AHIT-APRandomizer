@@ -838,9 +838,17 @@ function bool CanReachLocation(int id, HUD H)
 	// Twilight Travels
 	if (mapName ~= "TimeRift_Cave_TwilightTravels")
 	{
-		if (!hookshot || !lo.BackpackHasInventory(class'Hat_Ability_FoxMask'))
+		if (!hookshot)
 		{
 			if (id != 2000346232)
+			{
+				return false;
+			}
+		}
+		
+		if (!lo.BackpackHasInventory(class'Hat_Ability_FoxMask'))
+		{
+			if (id != 2000346232 && id != 2000346226)
 			{
 				return false;
 			}
