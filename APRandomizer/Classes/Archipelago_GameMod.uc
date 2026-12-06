@@ -1200,8 +1200,7 @@ function CheckForNewContracts()
 	
 	for (i = 0; i < save.SnatcherContracts.Length; i++)
 	{
-		if (save.SnatcherContracts[i] == None 
-		|| !ContractEventActive && DoesPlayerReallyHaveContract(save.SnatcherContracts[i]))
+		if (save.SnatcherContracts[i] == None || !ContractEventActive && DoesPlayerReallyHaveContract(save.SnatcherContracts[i]))
 			continue;
 
 		if (SlotData.CheckedContracts.Find(save.SnatcherContracts[i]) == -1)
@@ -4509,7 +4508,7 @@ function OnCollectedCollectible(Object collectible)
 		
 	if (IsModObject(collectible, true))
 		return;
-			
+	
 	// If this is an Archipelago item or a storybook page, send it
 	// CreationTime > 0 means it was from a chest, in which case we would send the chest instead
 	if (SlotData.ShuffleDirectorTokens && (collectible.IsA('Hat_Collectible_HighscoreToken') || collectible.IsA('Hat_Collectible_TimeBonus')))
@@ -4535,11 +4534,8 @@ function OnCollectedCollectible(Object collectible)
 			class'Hat_SaveBitHelper'.static.SetActBits("BigParadeTokens", tokenCount+1);
 		}
 	}
-	else if (SlotData.ShuffleStorybookPages && collectible.IsA('Hat_Collectible_StoryBookPage')
-	
-			|| SlotData.ShuffleRiftPons > 0 && collectible.IsA('Hat_Collectible_TreasureBit') 
-			&& (!Hat_Collectible(collectible).CanBeMagnetized || `GameManager.GetCurrentMapName() ~= "timerift_cave_aquarium")
-			&& (SlotData.ShuffleRiftPons >= 2 || !class'Hat_SnatcherContract_DeathWish'.static.IsAnyActive(false)))
+	else if (SlotData.ShuffleStorybookPages && collectible.IsA('Hat_Collectible_StoryBookPage') 
+	|| SlotData.ShuffleRiftPons > 0 && collectible.IsA('Hat_Collectible_TreasureBit') && (Actor(collectible).GetBaseMost() == None || !Actor(collectible).GetBaseMost().IsA('Hat_Enemy')))
 	{
 		if (Actor(collectible).CreationTime <= 0)
 		{
@@ -5635,6 +5631,16 @@ function int ObjectToLocationId(Object obj)
 			// Fix some duplicates
 			id += 1000;	
 		}
+	}
+	
+	// Fix a few more duplicates
+	if (id == 2000350027 || id == 2000350003)
+	{
+		id += 9000;
+	}
+	else if (id == 2000345892 && `GameManager.GetCurrentMapFilename() ~= "timerift_cave_mountainrift")
+	{
+		id = 2000345992;
 	}
 	
 	return id;

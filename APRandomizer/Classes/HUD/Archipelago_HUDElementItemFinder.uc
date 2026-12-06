@@ -522,7 +522,7 @@ function bool UpdateClosestMarker_Actor(HUD H, Actor item, out float closest_dis
 
 function bool CanReachLocation(int id, HUD H)
 {
-	local bool hookshot, cannon, finale, canHurtMostEnemies;
+	local bool hookshot, cannon, finale;
 	local int paintingUnlock, difficulty, act;
 	local Archipelago_GameMod m;
 	local string mapName;
@@ -543,8 +543,6 @@ function bool CanReachLocation(int id, HUD H)
 		// If we can't grab the paintings, we effectively have zero
 		paintingUnlock = 0;
 	}
-
-	canHurtMostEnemies = class'Archipelago_HUDElementItemFinder'.static.CanHurtMostEnemies();
 
 	// Mafia Town secret cave item (crate blocking the cave is removed in act 6)
 	if (id == 2000305220)
@@ -1077,7 +1075,7 @@ defaultproperties
 	DwellerMaskRequiredLocs[11] = 2000305110;
 	DwellerMaskRequiredLocs[12] = 2000304106;
 	DwellerMaskRequiredLocs[13] = 2000345942;
-	DwellerMaskRequiredLocs[14] = 2000345892;
+	DwellerMaskRequiredLocs[14] = 2000345992;
 	DwellerMaskRequiredLocs[15] = 2000345941;
 	DwellerMaskRequiredLocs[16] = 2000345896;
 	DwellerMaskRequiredLocs[17] = 2000345901;
