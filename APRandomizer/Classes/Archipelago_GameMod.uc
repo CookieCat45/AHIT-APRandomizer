@@ -5153,7 +5153,6 @@ function ReplaceUnarmedWeapon()
 		return;
 	
 	save = `SaveManager.GetCurrentSaveData();
-	
 	for (i = 0; i < save.MyBackpack2017.Weapons.Length; i++)
 	{
 		item = save.MyBackpack2017.Weapons[i];
@@ -5163,14 +5162,17 @@ function ReplaceUnarmedWeapon()
 			{
 				ctr.MyLoadout.RemoveBackpack(item);
 			}
-			
-			if (SlotData.UmbrellaLogic && item.BackpackClass == class'Hat_Weapon_Unarmed')
+			else if (SlotData.UmbrellaLogic && item.BackpackClass == class'Hat_Weapon_Unarmed')
 			{
 				ctr.MyLoadout.RemoveBackpack(item);
-				item.BackpackClass = class'Archipelago_Weapon_Unarmed';
-				ctr.MyLoadout.AddBackpack(item, true, true, Hat_Player(ctr.Pawn));
+				ctr.MyLoadout.AddBackpack(ctr.MyLoadout.MakeBackpackItem(class'Archipelago_Weapon_Unarmed'), true, true, Hat_Player(ctr.Pawn));
 			}
 		}
+	}
+	
+	if (SlotData.UmbrellaLogic && ctr.MyLoadout.Weapon == None)
+	{
+		ctr.MyLoadout.AddBackpack(ctr.MyLoadout.MakeBackpackItem(class'Archipelago_Weapon_Unarmed'), true, true, Hat_Player(ctr.Pawn));
 	}
 }
 
