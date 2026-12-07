@@ -515,8 +515,6 @@ function ParseJSON(string json)
 			
 		
 		case "RoomUpdate":
-			// Paste-a la CTRL+Vista baby.
-			// I'm not sorry. Please help me.
 			pos = InStr(json, "\"checked_locations\":[");
 			if (pos != -1)
 			{
@@ -544,6 +542,11 @@ function ParseJSON(string json)
 						num $= s;
 					}
 				}
+			}
+			
+			if (jsonObj.GetStringValue("my_alias") != "")
+			{
+				m.SlotData.PlayerNames[m.SlotData.PlayerSlot] = jsonObj.GetStringValue("my_alias");
 			}
 			
 			m.SaveGame();

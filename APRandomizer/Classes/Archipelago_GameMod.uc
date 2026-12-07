@@ -976,7 +976,7 @@ function OnPostInitGame()
 function ToggleCarryAbility()
 {
 	local Hat_Player p;
-	if (!SlotData.Initialized || !SlotData.LockObjectGrab)
+	if (SlotData == None || !SlotData.Initialized || !SlotData.LockObjectGrab)
 		return;
 	
 	foreach DynamicActors(class'Hat_Player', p)
@@ -2089,6 +2089,12 @@ function OnPreOpenHUD(HUD InHUD, out class<Object> InHUDElement)
 	local Archipelago_HUDElementLocationBanner_Metro banner;
 	local Name locName;
 	
+	if (class<Hat_HUDMenuMainMenu>(InHUDElement) != None)
+	{
+		SetTimer(0.1, false, NameOf(ShowSaveIndicator), self, Hat_HUD(InHUD));
+		return;
+	}
+	
 	if (!IsArchipelagoEnabled())
 		return;
 	
@@ -2367,6 +2373,11 @@ function ReplaceDeathWishRewards()
 	{
 		SendMultipleLocationChecks(locIds, true);
 	}
+}
+
+function ShowSaveIndicator(Hat_HUD hud)
+{
+	hud.OpenHUD(class'Archipelago_HUDElementSaveIndicator');
 }
 
 function CheckShopOverride(Hat_HUD hud)
