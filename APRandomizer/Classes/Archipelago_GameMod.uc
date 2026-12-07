@@ -2021,6 +2021,12 @@ function OnPreOpenHUD(HUD InHUD, out class<Object> InHUDElement)
 	if (InHUDElement == class'Hat_HUDMenuDLCSplash')
 		InHUDElement = None;
 	
+	if (class<Hat_HUDMenuMainMenu>(InHUDElement) != None)
+	{
+		SetTimer(0.1, false, NameOf(ShowSaveIndicator), self, Hat_HUD(InHUD));
+		return;
+	}
+	
 	if (!IsArchipelagoEnabled())
 		return;
 	
@@ -2200,6 +2206,11 @@ function UpdateCompletedDeathWishes(class<Hat_SnatcherContract_DeathWish> dw)
 	{
 		SlotData.PendingCompletedDeathWishes.AddItem(dw);
 	}
+}
+
+function ShowSaveIndicator(Hat_HUD hud)
+{
+	hud.OpenHUD(class'Archipelago_HUDElementSaveIndicator');
 }
 
 function CheckShopOverride(Hat_HUD hud)
