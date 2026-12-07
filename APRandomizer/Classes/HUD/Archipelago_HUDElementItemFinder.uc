@@ -85,6 +85,8 @@ function OnOpenHUD(HUD H, optional String command)
 		// Deep Sea
 		DwellerMaskRequiredLocs.RemoveItem(2000358266);
 		DwellerMaskRequiredLocs.RemoveItem(2000358319);
+		DwellerMaskRequiredLocs.RemoveItem(2000363266);
+		DwellerMaskRequiredLocs.RemoveItem(2000363319);
 	}
 	
 	if (difficulty >= `EXPERT)
@@ -1091,6 +1093,8 @@ defaultproperties
 	DwellerMaskRequiredLocs[19] = 2000358319;
 	DwellerMaskRequiredLocs[20] = 2000356260;
 	DwellerMaskRequiredLocs[21] = 2000361260;
+	DwellerMaskRequiredLocs[22] = 2000363266;
+	DwellerMaskRequiredLocs[23] = 2000363319;
 	
 	BrewingHatRequiredLocs[0] = 2000305701;
 	BrewingHatRequiredLocs[1] = 2000334758;

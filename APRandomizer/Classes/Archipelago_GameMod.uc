@@ -5223,7 +5223,8 @@ function PrintItemsNearPlayer()
 function BeatGame()
 {
 	local JsonObject json;
-	
+	local bool beatGame;
+	beatGame = bool(GetAPBits("HasBeatenGame"));
 	SetAPBits("HasBeatenGame", 1);
 	if (!IsFullyConnected())
 		return;
@@ -5232,7 +5233,11 @@ function BeatGame()
 	json.SetStringValue("cmd", "StatusUpdate");
 	json.SetIntValue("status", 30);
 	client.SendBinaryMessage(EncodeJson2(json));
-	ScreenMessage("Total Checks: " $SlotData.CheckedLocations.Length $"/"$SlotData.TotalLocations);
+	if (!beatGame)
+	{
+		ScreenMessage("Total Checks: " $SlotData.CheckedLocations.Length $"/"$SlotData.TotalLocations);
+	}
+	
 	json = None;
 }
 
