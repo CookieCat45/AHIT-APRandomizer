@@ -2101,6 +2101,12 @@ function OnPreOpenHUD(HUD InHUD, out class<Object> InHUDElement)
 		return;
 	}
 	
+	if (class<Hat_HUDMenuMainMenu>(InHUDElement) != None)
+	{
+		SetTimer(0.1, false, NameOf(ShowSaveIndicator), self, Hat_HUD(InHUD));
+		return;
+	}
+	
 	if (!IsArchipelagoEnabled())
 		return;
 	
