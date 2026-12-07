@@ -122,7 +122,13 @@ event OnModLoaded()
 event OnModUnloaded()
 {
 	if (IsArchipelagoEnabled())
+	{
 		SaveGame();
+	}
+	else
+	{
+		ResetEverything();
+	}
 }
 
 function OnPreRestartMap(out String MapName)
