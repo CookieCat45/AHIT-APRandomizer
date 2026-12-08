@@ -22,6 +22,7 @@ var int Port;
 var int ShopItemRandStep;
 var string Seed;
 var string SeedName;
+var WorldVersion WorldVersion;
 var array<int> CheckedLocations;
 var array<int> ExistingLocations;
 var array<int> PageLocationIDs;

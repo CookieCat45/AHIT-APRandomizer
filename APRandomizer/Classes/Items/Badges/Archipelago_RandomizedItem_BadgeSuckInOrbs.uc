@@ -3,9 +3,9 @@ class Archipelago_RandomizedItem_BadgeSuckInOrbs extends Archipelago_RandomizedI
 defaultproperties
 {
 	InvClass = class'Hat_Badge_SuckInOrbs';
-  HUDIcon = Texture2D'HatInTime_Hud_ItemIcons.Badges.badge_itemmagnet';
-	
-    Begin Object Name=Model2
+  Begin Object Name=Model2
 		Materials(0)=MaterialInstanceConstant'HatInTime_Items.Materials.Badges.badge_itemmagnet'
-    End Object
+  End Object
+	
+	HUDIcon = Texture2D'HatInTime_Hud_ItemIcons.Badges.badge_itemmagnet'
 }

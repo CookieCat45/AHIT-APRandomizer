@@ -80,6 +80,14 @@ exec function ap_deathlink()
 	`AP.SaveGame();
 }
 
+exec function ap_show_world_version()
+{
+	if (`AP.SlotData == None || !`AP.SlotData.Initialized)
+		return;
+	
+	`AP.ScreenMessage("This seed was generated with APWorld Version: "$`AP.SlotData.WorldVersion.Str);
+}
+
 // -------------------------------------------- DEBUG COMMANDS -------------------------------------------- \\
 exec function ap_teleport(float x, float y, float z)
 {
@@ -142,19 +150,3 @@ exec function ap_closest_actors(float radius)
 		m.DebugMessage("ACTOR: " $a.Name $ ", DISTANCE: " $distance);
 	}
 }
-
-/*
-exec function ap_convert_rift_pons()
-{
-	local Hat_Collectible_TreasureBit bit;
-	local int oldId, id;
-	local Archipelago_GameMod m;
-	m = `AP;
-	foreach DynamicActors(class'Hat_Collectible_TreasureBit', bit)
-	{
-		oldId = m.ObjectToLocationIdOld(bit);
-		id = m.ObjectToLocationId(bit);
-		m.DebugMessage(bit.Name $" OLD ID = "$oldId $" ||| NEW ID = "$id);
-	}
-}
-*/

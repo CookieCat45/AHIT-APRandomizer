@@ -157,7 +157,7 @@ function bool IsDeathWishAvailable(class<Hat_SnatcherContract_DeathWish> DeathWi
 				locIds.AddItem(locId+1);
 			}
 		}
-		else if (DeathWish.static.IsContractComplete() && mod.SlotData.ExcludedBonuses.Find(DeathWish) != -1)
+		else if (DeathWish.static.IsContractComplete() && (mod.SlotData.ExcludedBonuses.Find(DeathWish) != -1 || mod.SlotData.AutoCompleteBonuses))
 		{
 			DeathWish.static.ForceUnlockObjective(1);
 			DeathWish.static.ForceUnlockObjective(2);

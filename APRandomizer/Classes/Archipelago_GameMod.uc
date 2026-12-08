@@ -76,6 +76,14 @@ struct immutable LocationInfo
 	var class<Actor> ContainerClass;
 };
 
+struct immutable WorldVersion
+{
+	var int Major;
+	var int Minor;
+	var int Patch;
+	var string Str;
+};
+
 // Level bit prefix
 const ArchipelagoPrefix = "AP_";
 
@@ -1564,6 +1572,7 @@ function LoadSlotData(JsonObject json)
 {
 	local array<Hat_ChapterInfo> chapters;
 	local array<Hat_ChapterActInfo> acts;
+	local array<string> versionNums;
 	local ShuffledAct actShuffle;
 	local string n, hg, itemName;
 	local int i, j, v, id;
@@ -1576,8 +1585,29 @@ function LoadSlotData(JsonObject json)
 	if (SlotData.Initialized)
 		return;
 	
+	SlotData.WorldVersion.Str = json.GetStringValue("WorldVersion");
+	if (SlotData.WorldVersion.Str != "")
+	{
+		ParseStringIntoArray(SlotData.WorldVersion.Str, versionNums, ".", true);
+		if (versionNums.Length > 0)
+		{
+			SlotData.WorldVersion.Major = int(versionNums[0]);
+			SlotData.WorldVersion.Minor = int(versionNums[1]);
+			SlotData.WorldVersion.Patch = int(versionNums[2]);
+		}
+	}
+	else
+	{
+		SlotData.WorldVersion.Str = "0.0.0";
+	}
+	
+	if (SlotData.WorldVersion.Major >= 1)
+	{
+		// new apworld versions put player slot in slot data
+		SlotData.PlayerSlot = json.GetIntValue("PlayerSlot");
+	}
+	
 	SlotData.ConnectedOnce = true;
-	SlotData.PlayerSlot = json.GetIntValue("PlayerSlot");
 	SlotData.Goal = json.GetIntValue("EndGoal");
 	SlotData.TotalLocations = json.GetIntValue("TotalLocations");
 	SlotData.LogicDifficulty = json.GetIntValue("LogicDifficulty");
@@ -1626,7 +1656,7 @@ function LoadSlotData(JsonObject json)
 			SlotData.ShopItemNames.AddItem(shopName);
 		}
 	}
-
+	
 	if (SlotData.DLC1)
 	{
 		SlotData.Chapter6Cost = json.GetIntValue("Chapter6Cost");
@@ -1663,7 +1693,12 @@ function LoadSlotData(JsonObject json)
 	if (SlotData.DeathWish)
 	{
 		SlotData.BonusRewards = json.GetBoolValue("DWEnableBonus");
-		//SlotData.AutoCompleteBonuses = json.GetBoolValue("DWAutoCompleteBonuses");
+		if (SlotData.WorldVersion.Major < 1)
+		{
+			// Old apworld versions still depend on this option being in slot data
+			SlotData.AutoCompleteBonuses = json.GetBoolValue("DWAutoCompleteBonuses");
+		}
+		
 		SlotData.DeathWishTPRequirement = json.GetIntValue("DWTimePieceRequirement");
 		SlotData.DeathWishShuffle = json.GetBoolValue("DWShuffle");
 		SlotData.LockDeathWishes = json.GetIntValue("LockDeathWishes");
@@ -2101,12 +2136,6 @@ function OnPreOpenHUD(HUD InHUD, out class<Object> InHUDElement)
 		return;
 	}
 	
-	if (class<Hat_HUDMenuMainMenu>(InHUDElement) != None)
-	{
-		SetTimer(0.1, false, NameOf(ShowSaveIndicator), self, Hat_HUD(InHUD));
-		return;
-	}
-	
 	if (!IsArchipelagoEnabled())
 		return;
 	
@@ -2222,7 +2251,7 @@ function OnDeathWishObjectiveCompleted(class<Hat_SnatcherContract_DeathWish> dw)
 		return;
 	}
 	
-	autoBonus = SlotData.ExcludedBonuses.Find(dw) != -1;
+	autoBonus = SlotData.ExcludedBonuses.Find(dw) != -1 || SlotData.AutoCompleteBonuses;
 	if (SlotData.CompletedDeathWishes.Find(dw) == -1 && dw.static.IsContractComplete())
 	{
 		if (autoBonus)
@@ -2347,6 +2376,28 @@ function ReplaceDeathWishRewards()
 		return;
 	}
 	
+	DeathWishes = class'Hat_ClassHelper'.static.GetAllScriptClasses("Hat_SnatcherContract_DeathWish");
+	if (SlotData.WorldVersion.Major < 1)
+	{
+		// old apworld versions don't have death wish reward checks - we should still remove any flairs to prevent getting hats early
+		for (i = 0; i < DeathWishes.Length; i++)
+		{
+			dw = class<Hat_SnatcherContract_DeathWish>(DeathWishes[i]);
+			if (dw.default.CompletionReward == None)
+				continue;
+				
+			if (class'Archipelago_ItemInfo'.static.GetDeathWishLocationID(dw) <= 0)
+				continue;
+				
+			if (class<Hat_CosmeticItemQualityInfo>(dw.default.CompletionReward) != None)
+			{
+				ConsoleCommand("set "$dw $" CompletionReward None");
+			}
+		}
+		
+		return;
+	}
+	
 	if (SlotData.DeathWishRewardItems.Length > 0)
 	{
 		// Already have this data
@@ -2358,7 +2409,6 @@ function ReplaceDeathWishRewards()
 		return;
 	}
 
-	DeathWishes = class'Hat_ClassHelper'.static.GetAllScriptClasses("Hat_SnatcherContract_DeathWish");
 	for (i = 0; i < DeathWishes.Length; i++)
 	{
 		dw = class<Hat_SnatcherContract_DeathWish>(DeathWishes[i]);
@@ -3154,6 +3204,12 @@ function bool IsActCompletable(Hat_ChapterActInfo act, Hat_Loadout lo, optional 
 					&& (difficulty >= 1 || lo.BackpackHasInventory(class'Hat_Ability_FoxMask'));
 		
 		case "AlpineSkyline_Finale":
+			if (difficulty <= `EASY)
+			{
+				if (!umbrella && !lo.BackpackHasInventory(class'Hat_Ability_Chemical'))
+					return false;
+			}
+		
 			return hookshot && canHurtMostEnemies &&
 				(!SlotData.ShuffleZiplines || HasZipline(Zipline_Birdhouse) && HasZipline(Zipline_LavaCake) && HasZipline(Zipline_Windmill));
 		

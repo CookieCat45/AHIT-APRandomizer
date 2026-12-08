@@ -995,9 +995,9 @@ static function bool CanHurtMostEnemies()
 
 static function bool CanKillMafia()
 {
-	// Mafia need something to finish them off besides Umbrella
 	return !`AP.SlotData.LockHomingAttack || `AP.GetAPBits("HasHomingAttack") > 0
-		|| class'Hat_Loadout'.static.BackpackHasInventory(class'Archipelago_Weapon_Umbrella', true) && class'Hat_Loadout'.static.BackpackHasInventory(class'Hat_Badge_Weapon_Projectile')
+		|| class'Hat_Loadout'.static.BackpackHasInventory(class'Archipelago_Weapon_Umbrella', true) 
+			&& (`AP.SlotData.LogicDifficulty >= `NORMAL || class'Hat_Loadout'.static.BackpackHasInventory(class'Hat_Badge_Weapon_Projectile'))
 		|| class'Hat_Loadout'.static.BackpackHasInventory(class'Hat_Ability_Chemical')
 		|| class'Hat_Loadout'.static.BackpackHasInventory(class'Hat_Ability_StatueFall');
 }
