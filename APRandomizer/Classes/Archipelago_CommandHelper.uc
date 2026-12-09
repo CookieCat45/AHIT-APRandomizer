@@ -80,6 +80,14 @@ exec function ap_deathlink()
 	`AP.SaveGame();
 }
 
+exec function ap_show_world_version()
+{
+	if (`AP.SlotData == None || !`AP.SlotData.Initialized)
+		return;
+	
+	`AP.ScreenMessage("This seed was generated with APWorld Version: "$`AP.SlotData.WorldVersion.Str);
+}
+
 // -------------------------------------------- DEBUG COMMANDS -------------------------------------------- \\
 exec function ap_teleport(float x, float y, float z)
 {
